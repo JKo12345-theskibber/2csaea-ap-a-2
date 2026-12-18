@@ -7,9 +7,6 @@ public class ReadFiles {
 
     public static void printFirstRecord(String filename) throws IOException {
 
-        // Scanner s = new Scanner(System.in);
-        // System.out.print("Enter a name and a score");
-
         Scanner s = new Scanner(new File(filename));
 
         String name = s.next();
@@ -23,10 +20,10 @@ public class ReadFiles {
 
     public static void printAllLines(String filename) throws IOException {
         Scanner s = new Scanner(new File(filename));
-        // loop over all the lines; 
+     
         while (s.hasNext()) {
             System.out.println(s.nextLine());
-            //if i wanted to print all tokens, i'd use s.next()
+        
         }
         s.close();
     }
@@ -53,15 +50,14 @@ public class ReadFiles {
         System.out.println(found);
         return found;
     }
-
-        // count all the lines. we'll use an accumulator. nextLine() will be needed inside the loop
+    
 
         public static int countLines(String filename) throws IOException {
             Scanner s = new Scanner(new File(filename));
             int count = 0; 
 
             while (s.hasNext()) {
-                s.nextLine(); // reads the line and moves the cursor
+                s.nextLine();
                 count++;
             }
             s.close();
@@ -74,7 +70,7 @@ public class ReadFiles {
             int count = 0; 
 
             while (s.hasNext()) {
-                s.next(); // reads one token at a time, and move the cursor.
+                s.next();
                 count++;
             }
             s.close();
@@ -87,8 +83,8 @@ public class ReadFiles {
             int count = 0; 
 
             while (s.hasNext()) {
-                String token = s.next(); // store the next token here, not just read it.
-                if (token.length() > minLength) count++; // check to see if its length is greater than the minLength, then add 1 to count
+                String token = s.next(); 
+                if (token.length() > minLength) count++; 
             }
             s.close();
             System.out.println(count);
@@ -109,11 +105,11 @@ public class ReadFiles {
      * after the while loop, return only the name
     */
 
-  // ----- SAMPLE SOLUTION -----
+ 
     public static String topStudent(String filename) throws IOException {
         Scanner s = new Scanner(new File(filename));
         String best = "";
-        int max = Integer.MIN_VALUE;    // any real score beats this
+        int max = Integer.MIN_VALUE; 
         while (s.hasNext()) {
             
             String name = s.next();
@@ -121,7 +117,7 @@ public class ReadFiles {
 
             if (score > max) {
                 max = score;
-                best = name;            // update both together
+                best = name; 
             }
 
         }
@@ -133,18 +129,16 @@ public class ReadFiles {
         Scanner s = new Scanner(new File(filename));
 
         while (s.hasNext()) {
-            String line = s.nextLine(); // store the whole line as ONE String: "Ada 92"
-            String[] parts = line.split(" "); // split at each space {"Ada", "92"}
+            String line = s.nextLine();
+            String[] parts = line.split(" "); 
 
             String name = parts[0];
-            int score = Integer.parseInt(parts[1]); //we need to parse it as an integer
+            int score = Integer.parseInt(parts[1]);
             System.out.println(name + " -> " + (score + 3) + " with curve"); 
         }
         s.close();
     }
-
-    // read the file ONCE into an ArrayList; work with the list after that
-    // return an ArrayList of all the scores
+    
     public static ArrayList<Integer> readScores(String filename) throws IOException{
 
             Scanner s = new Scanner(new File(filename));
@@ -152,15 +146,15 @@ public class ReadFiles {
             ArrayList<Integer> scores = new ArrayList<Integer>();
 
             while (s.hasNext()){
-                s.next(); //moves my scanner pointer, does not save it, skip the name
-                scores.add(s.nextInt());//add scores to array list
+                s.next();
+                scores.add(s.nextInt());
             }
             s.close();
             System.out.println(scores);
             return scores;
     }
 
-    // create helper function to average the scores in an arraylist
+    
     public static double averageScore(ArrayList<Integer> scores) {
         int sum = 0;
 
@@ -186,10 +180,10 @@ public static ArrayList<String> passing(String filename, int cutoff) throws IOEx
 
     while (s.hasNext()) {
         String name = s.next();
-        int score = s.nextInt();    // must read both tokens every time to stay in sync
+        int score = s.nextInt();
 
         if (score >= cutoff) {
-            names.add(name);        // only keep the name
+            names.add(name);
         }
     }
     s.close();
@@ -205,20 +199,20 @@ public static ArrayList<String> passing(String filename, int cutoff) throws IOEx
     */
     public static double receiptTotal(String filename) throws IOException {
         Scanner s = new Scanner(new File(filename));
-        double total = 0.0; // accumulator
+        double total = 0.0;
 
         while (s.hasNext()) {
-            String line = s.nextLine(); // read the whole line
-            String[] parts = line.split(" "); // split into name, price, quantity
+            String line = s.nextLine();
+            String[] parts = line.split(" ");
 
             String name = parts[0];
-            double price = Double.parseDouble(parts[1]); // parse price as double
-            int quantity = Integer.parseInt(parts[2]);   // parse quantity as int
+            double price = Double.parseDouble(parts[1]);
+            int quantity = Integer.parseInt(parts[2]);
 
             double cost = price * quantity;
-            System.out.println(name + ": " + cost); // print name and line cost
+            System.out.println(name + ": " + cost);
 
-            total += cost; // add to total accumulator
+            total += cost; // add total accumulator
         }
 
         s.close();
