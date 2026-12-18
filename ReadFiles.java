@@ -215,6 +215,38 @@ public static ArrayList<String> passing(String filename, int cutoff) throws IOEx
             total += cost; // add total accumulator
         }
 
+        /* ===== CHECKPOINT 5: Bench Test =====
+    - CHALLENGE:
+    - Write deadParts(String filename, String category) that:
+      a) prints each part as name [category] OK or DEAD
+      b) adds the name of every part whose category matches and doesn't work to an ArrayList<String>
+      c) prints and returns that ArrayList
+    - Tools: hasNext(), next(), nextBoolean(), equals(), ArrayList, add(), close()
+    */
+    public static ArrayList<String> deadParts(String filename, String category) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> deadList = new ArrayList<String>();
+
+        while (s.hasNext()) {
+            String name = s.next();
+            String cat = s.next();
+            boolean works = s.nextBoolean();
+
+        
+            String status = works ? "OK" : "DEAD";
+            System.out.println(name + " [" + cat + "] " + status);
+
+            
+            if (cat.equals(category) && !works) {
+                deadList.add(name);
+            }
+        }
+
+        s.close();
+        System.out.println("Prints and returns: " + deadList);
+        return deadList;
+    }
+
         s.close();
         System.out.println("Prints and returns: " + total);
         return total;
