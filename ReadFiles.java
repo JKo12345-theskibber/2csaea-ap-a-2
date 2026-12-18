@@ -195,3 +195,33 @@ public static ArrayList<String> passing(String filename, int cutoff) throws IOEx
     s.close();
     return names;
 }
+
+/* ===== CHECKPOINT 4: Micro Center Receipt Total =====
+    - CHALLENGE:
+    - Write receiptTotal(String filename) that:
+      a) prints each item's line cost
+      b) prints and returns the total (as a double) for the whole receipt.
+    - Tools: nextLine(), split(" "), Double.parseDouble(), Integer.parseInt(), an accumulator, close()
+    */
+    public static double receiptTotal(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        double total = 0.0; // accumulator
+
+        while (s.hasNext()) {
+            String line = s.nextLine(); // read the whole line
+            String[] parts = line.split(" "); // split into name, price, quantity
+
+            String name = parts[0];
+            double price = Double.parseDouble(parts[1]); // parse price as double
+            int quantity = Integer.parseInt(parts[2]);   // parse quantity as int
+
+            double cost = price * quantity;
+            System.out.println(name + ": " + cost); // print name and line cost
+
+            total += cost; // add to total accumulator
+        }
+
+        s.close();
+        System.out.println("Prints and returns: " + total);
+        return total;
+    }
